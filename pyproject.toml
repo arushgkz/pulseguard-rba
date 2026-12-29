@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulseguard-rba"
+version = "0.1.0"
+description = "Lightweight Risk-Based Alerting (RBA), Sigma-compatible detection engine, and MITRE ATT&CK kill-chain correlator with tamper-evident audit logging."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["soc", "siem", "rba", "sigma", "mitre-attack", "detection-engineering", "cybersecurity"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.scripts]
+pulseguard = "pulseguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
