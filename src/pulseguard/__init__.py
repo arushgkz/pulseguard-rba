@@ -11,12 +11,14 @@ from .models import (
     SecurityIncident,
     Severity,
 )
+from .correlator import CorrelationConfig, correlate_incidents
 from .normalizer import load_events, normalize_event
 from .risk_engine import RiskConfig, score_risk_objects
 from .rule_engine import evaluate_event, evaluate_rules, load_rules
 
 __all__ = [
     "__version__",
+    "CorrelationConfig",
     "DetectionHit",
     "DetectionRule",
     "LedgerEntry",
@@ -25,6 +27,7 @@ __all__ = [
     "RiskObject",
     "SecurityIncident",
     "Severity",
+    "correlate_incidents",
     "evaluate_event",
     "evaluate_rules",
     "load_events",
