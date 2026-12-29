@@ -11,6 +11,7 @@ from typing import Sequence
 from .correlator import CorrelationConfig, correlate_incidents
 from .ledger import AuditLedger
 from .normalizer import load_events
+from .reporter import render_html_report, render_markdown_report, write_report
 from .risk_engine import RiskConfig, score_risk_objects
 from .rule_engine import evaluate_rules, load_rules
 
@@ -36,6 +37,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_analyze.add_argument("--events", required=True, help="Path to JSON or JSONL telemetry file")
     p_analyze.add_argument("--rules", default="rules", help="Path to rule file or directory")
     p_analyze.add_argument("--ledger", help="Optional path to write SHA-256 audit ledger JSONL")
+    p_analyze.add_argument("--report-md", help="Optional path to write Markdown triage report")
+    p_analyze.add_argument("--report-html", help="Optional path to write standalone HTML triage report")
     p_analyze.add_argument("--risk-threshold", type=float, default=90.0)
     p_analyze.add_argument("--min-tactics", type=int, default=2)
     p_analyze.add_argument("--window-minutes", type=float, default=120.0)
@@ -125,6 +128,25 @@ def _run_analyze(args: argparse.Namespace) -> int:
         ledger_path = str(ledger.save(args.ledger))
 
     active_hits = len(raw_hits) - suppressed_count
+    if args.report_md:
+        md = render_markdown_report(
+            incidents,
+            total_events=len(events),
+            raw_hits=len(raw_hits),
+            suppressed_hits=suppressed_count,
+            ledger_head=ledger.head_hash,
+        )
+        write_report(md, args.report_md)
+    if args.report_html:
+        doc = render_html_report(
+            incidents,
+            total_events=len(events),
+            raw_hits=len(raw_hits),
+            suppressed_hits=suppressed_count,
+            ledger_head=ledger.head_hash,
+        )
+        write_report(doc, args.report_html)
+
     reduction_pct = (
         round((1.0 - (len(incidents) / len(raw_hits))) * 100.0, 1)
         if raw_hits

@@ -14,6 +14,7 @@ from .models import (
 from .correlator import CorrelationConfig, correlate_incidents
 from .ledger import AuditLedger
 from .normalizer import load_events, normalize_event
+from .reporter import render_html_report, render_markdown_report
 from .risk_engine import RiskConfig, score_risk_objects
 from .rule_engine import evaluate_event, evaluate_rules, load_rules
 
@@ -35,5 +36,7 @@ __all__ = [
     "load_events",
     "load_rules",
     "normalize_event",
+    "render_html_report",
+    "render_markdown_report",
     "score_risk_objects",
 ]
