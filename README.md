@@ -9,5 +9,5 @@
 - [x] Sigma-compatible Detection-as-Code rule engine & starter MITRE ATT&CK rules
 - [x] Risk-Based Alerting (RBA) scoring engine with time-decay & asset criticality
 - [x] MITRE ATT&CK kill-chain correlation engine
-- [ ] SHA-256 hash-chained decision audit ledger & CLI
+- [x] SHA-256 hash-chained decision audit ledger & CLI
 - [ ] Reports (Markdown/JSON/HTML), simulated attack-chain dataset, CI & full README

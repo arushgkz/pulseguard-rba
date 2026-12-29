@@ -12,12 +12,14 @@ from .models import (
     Severity,
 )
 from .correlator import CorrelationConfig, correlate_incidents
+from .ledger import AuditLedger
 from .normalizer import load_events, normalize_event
 from .risk_engine import RiskConfig, score_risk_objects
 from .rule_engine import evaluate_event, evaluate_rules, load_rules
 
 __all__ = [
     "__version__",
+    "AuditLedger",
     "CorrelationConfig",
     "DetectionHit",
     "DetectionRule",
