@@ -1,0 +1,22 @@
+{
+  "id": "pg-win-003",
+  "title": "Archive Staging for Potential Data Exfiltration",
+  "description": "Detects archiving utilities compressing sensitive folders prior to exfiltration.",
+  "status": "experimental",
+  "level": "medium",
+  "risk_score": 40,
+  "logsource": {
+    "source": "sysmon",
+    "category": "process"
+  },
+  "detection": {
+    "selection": {
+      "command_line|all|contains": ["zip", "finance"]
+    },
+    "condition": "selection"
+  },
+  "tags": ["attack.collection", "attack.t1560.001"],
+  "falsepositives": [
+    "Scheduled user backups of department folders"
+  ]
+}

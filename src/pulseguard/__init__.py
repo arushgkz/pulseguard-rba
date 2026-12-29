@@ -12,6 +12,7 @@ from .models import (
     Severity,
 )
 from .normalizer import load_events, normalize_event
+from .rule_engine import evaluate_event, evaluate_rules, load_rules
 
 __all__ = [
     "__version__",
@@ -22,6 +23,9 @@ __all__ = [
     "RiskObject",
     "SecurityIncident",
     "Severity",
+    "evaluate_event",
+    "evaluate_rules",
     "load_events",
+    "load_rules",
     "normalize_event",
 ]

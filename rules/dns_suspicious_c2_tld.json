@@ -1,0 +1,22 @@
+{
+  "id": "pg-net-001",
+  "title": "Suspicious C2 Beacon DNS Query",
+  "description": "Detects DNS queries to suspicious beacon naming patterns or high-risk invalid/DGA-like domains.",
+  "status": "experimental",
+  "level": "medium",
+  "risk_score": 35,
+  "logsource": {
+    "source": "dns",
+    "category": "network"
+  },
+  "detection": {
+    "selection": {
+      "domain|contains": ["c2-", "beacon", "exfil", ".top", ".invalid"]
+    },
+    "condition": "selection"
+  },
+  "tags": ["attack.command_and_control", "attack.t1071.004"],
+  "falsepositives": [
+    "Internal lab or synthetic test domains"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "pg-win-001",
+  "title": "Suspicious Encoded PowerShell Execution",
+  "description": "Detects PowerShell launched with encoded command flags commonly used to obfuscate initial payloads.",
+  "status": "stable",
+  "level": "high",
+  "risk_score": 55,
+  "logsource": {
+    "source": "sysmon",
+    "category": "process"
+  },
+  "detection": {
+    "selection_proc": {
+      "process|endswith": ["powershell.exe", "pwsh.exe"]
+    },
+    "selection_flags": {
+      "command_line|contains": ["-enc", "-encodedcommand", "frombase64string", "iex("]
+    },
+    "condition": "selection_proc and selection_flags"
+  },
+  "tags": ["attack.execution", "attack.t1059.001"],
+  "falsepositives": [
+    "Legitimate administrative automation scripts using Base64 encoding"
+  ]
+}

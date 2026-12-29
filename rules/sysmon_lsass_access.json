@@ -1,0 +1,25 @@
+{
+  "id": "pg-win-002",
+  "title": "Potential LSASS Memory Credential Dumping",
+  "description": "Detects tooling or commands accessing lsass.exe to extract credentials.",
+  "status": "stable",
+  "level": "critical",
+  "risk_score": 80,
+  "logsource": {
+    "source": "sysmon",
+    "category": "process"
+  },
+  "detection": {
+    "selection": {
+      "command_line|contains": ["lsass", "comsvcs.dll", "sekurlsa", "procdump"]
+    },
+    "filter_defender": {
+      "process|endswith": ["MsMpEng.exe"]
+    },
+    "condition": "selection and not filter_defender"
+  },
+  "tags": ["attack.credential_access", "attack.t1003.001"],
+  "falsepositives": [
+    "Authorized vulnerability scanners or EDR memory inspection agents"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "pg-lnx-001",
+  "title": "SSH Failed Root Login Attempt",
+  "description": "Detects failed SSH authentication attempts targeting privileged accounts.",
+  "status": "stable",
+  "level": "medium",
+  "risk_score": 25,
+  "logsource": {
+    "source": "linux_auth",
+    "category": "authentication"
+  },
+  "detection": {
+    "selection": {
+      "action": "failed_login",
+      "user": ["root", "admin", "ubuntu"]
+    },
+    "filter_internal": {
+      "src_ip|cidr": "10.0.0.0/8"
+    },
+    "condition": "selection and not filter_internal"
+  },
+  "tags": ["attack.credential_access", "attack.t1110.001"],
+  "falsepositives": [
+    "Misconfigured bastion monitoring or automated Ansible jobs from external jump hosts"
+  ]
+}

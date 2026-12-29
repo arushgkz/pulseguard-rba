@@ -1,0 +1,22 @@
+{
+  "id": "pg-cld-001",
+  "title": "AWS IAM Persistence via Access Key or Policy Modification",
+  "description": "Detects creation of IAM access keys or attachment of administrator policies that may indicate persistence or privilege escalation.",
+  "status": "stable",
+  "level": "high",
+  "risk_score": 60,
+  "logsource": {
+    "source": "cloudtrail",
+    "category": "cloud_iam"
+  },
+  "detection": {
+    "selection": {
+      "action": ["CreateAccessKey", "AttachUserPolicy", "PutRolePolicy", "CreateUser"]
+    },
+    "condition": "selection"
+  },
+  "tags": ["attack.persistence", "attack.t1098.001"],
+  "falsepositives": [
+    "Approved CI/CD Terraform or IaC provisioning pipelines"
+  ]
+}
